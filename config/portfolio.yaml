@@ -1,5 +1,5 @@
 meta:
-  site_url: "https://praveensaisanthosh-thota.github.io/portfolio-online"
+  site_url: "https://praveen-sai-santhosh.github.io/portfolio-online"
   base_path: "" # Set to "/<repo-name>" for GitHub Pages project sites (overridable via PORTFOLIO_BASE_PATH)
   seo_description: "Praveen Sai Santhosh Thota — Software Engineer II with 5 years of experience in distributed systems, microservices, cloud migrations, and AI engineering."
   role_focus: "hybrid" # One of: senior-swe | ai-engineer | hybrid
