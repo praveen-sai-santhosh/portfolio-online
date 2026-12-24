@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} — {{ cfg.profile.name }}{% endblock %}
+
+{% block content %}
+<article class="mx-auto max-w-4xl px-5 sm:px-8 pt-14 pb-10">
+  <a
+    href="{{ url_for_base('/#projects') }}"
+    class="inline-flex items-center gap-2 text-sm font-mono text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+  >
+    ← Back to projects
+  </a>
+
+  <div class="mt-8 flex flex-wrap items-center gap-3">
+    <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+      {{ project.category }}
+    </span>
+    {% if project.period %}
+    <span class="text-xs font-mono text-slate-500 dark:text-slate-400">{{ project.period }}</span>
+    {% endif %}
+  </div>
+
+  <h1 class="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+    {{ project.title }}
+  </h1>
+
+  <p class="mt-4 text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+    {{ project.tagline }}
+  </p>
+
+  {% if project.impact %}
+  <div class="mt-6 p-4 rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 text-sm font-mono font-medium">
+    Key Impact: {{ project.impact }}
+  </div>
+  {% endif %}
+
+  <div class="mt-6 flex flex-wrap gap-3">
+    {% if project.links.github %}
+    <a
+      href="{{ project.links.github }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white hover:opacity-90 transition-opacity"
+      style="background: var(--accent);"
+    >
+      View Source ↗
+    </a>
+    {% endif %}
+    {% if project.links.demo %}
+    <a
+      href="{{ project.links.demo }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 transition-colors"
+    >
+      Live Demo ↗
+    </a>
+    {% endif %}
+    {% if project.links.writeup %}
+    <a
+      href="{{ project.links.writeup }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 transition-colors"
+    >
+      Read Writeup ↗
+    </a>
+    {% endif %}
+  </div>
+
+  {% if project.architecture_diagram %}
+  <figure class="mt-10 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+    <img src="{{ url_for_base(project.architecture_diagram) }}" alt="{{ project.title }} architecture diagram" class="w-full h-auto rounded-lg" />
+  </figure>
+  {% endif %}
+
+  <div class="mt-12 space-y-10">
+    {% if project.problem %}
+    <section>
+      <h2 class="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3">Problem</h2>
+      <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">{{ project.problem }}</p>
+    </section>
+    {% endif %}
+
+    {% if project.approach %}
+    <section>
+      <h2 class="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-4">Architecture &amp; Approach</h2>
+      <ul class="space-y-3">
+        {% for step in project.approach %}
+        <li class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 text-slate-700 dark:text-slate-300">
+          <span class="font-mono text-xs mt-1 shrink-0" style="color: var(--accent);">0{{ loop.index }}</span>
+          <span class="leading-relaxed">{{ step }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if project.tech %}
+    <section>
+      <h2 class="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3">Technology Stack</h2>
+      <div class="flex flex-wrap gap-2">
+        {% for t in project.tech %}
+        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/60">
+          {{ t }}
+        </span>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+
+  {% if related_projects %}
+  <div class="mt-16 pt-10 border-t border-slate-200 dark:border-slate-800">
+    <h2 class="text-lg font-bold mb-5">More Projects</h2>
+    <div class="grid sm:grid-cols-2 gap-4">
+      {% for rel in related_projects %}
+      <a
+        href="{{ url_for_base('/projects/' + rel.slug) }}"
+        class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 hover:border-slate-400 dark:hover:border-slate-600 transition-colors"
+      >
+        <div class="text-xs font-mono text-slate-500 dark:text-slate-400">{{ rel.category }}</div>
+        <div class="mt-1 font-semibold text-slate-900 dark:text-white">{{ rel.title }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</article>
+{% endblock %}

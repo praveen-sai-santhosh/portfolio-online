@@ -1,0 +1,224 @@
+meta:
+  site_url: "https://praveensaisanthosh-thota.github.io/portfolio-online"
+  base_path: "" # Set to "/<repo-name>" for GitHub Pages project sites (overridable via PORTFOLIO_BASE_PATH)
+  seo_description: "Praveen Sai Santhosh Thota — Software Engineer II with 5 years of experience in distributed systems, microservices, cloud migrations, and AI engineering."
+  role_focus: "hybrid" # One of: senior-swe | ai-engineer | hybrid
+
+theme:
+  default_mode: "dark" # dark | light
+  accent_color: "#6366f1" # Indigo; try #10b981 (emerald), #0ea5e9 (sky), #8b5cf6 (violet)
+  font_sans: "Inter"
+  font_mono: "JetBrains Mono"
+  show_architecture_badges: true
+  enable_resume_view: true
+  enable_static_export: true
+
+profile:
+  name: "Praveen Sai Santhosh Thota"
+  initials: "PT"
+  headline: "Software Engineer II · Distributed Systems & AI Engineering"
+  subheadline: "Experienced Software Engineer with 5 years in system design, large-scale distributed systems, microservices, and GenAI-powered developer automation."
+  location: "Hyderabad, India · +91 7702700369"
+  availability: "Open to Senior Software Engineer & AI Engineer roles"
+  avatar_url: "" # Optional: "/static/avatar.jpg"
+  email: "praveensaisanthosh.thota@gmail.com"
+  resume_url: "/resume"
+  socials:
+    github: "https://github.com/praveen-sai-santhosh"
+    linkedin: "https://in.linkedin.com/in/praveen-sai-santhosh-thota"
+    # scholar_or_blog: ""
+    # x: ""
+
+highlights:
+  - value: "5+"
+    label: "Years in software & system design"
+  - value: "80%"
+    label: "Manual effort cut via AI automation"
+  - value: "60%"
+    label: "TPS gain from memory leak fix"
+  - value: "5000+"
+    label: "Vulnerabilities mitigated (20+ apps)"
+
+about:
+  paragraphs:
+    - "Experienced Software Engineer with 5 years of expertise in software development and system design. Skilled in designing and debugging large-scale distributed systems and developing microservices using RESTful APIs. Proficient in data structures and design patterns, with strong hands-on experience in Machine Learning and AI."
+    - "Recognized with the Applause Award at Deloitte, RISE Unit Award (Tech Domain Maestro), and Insta Award at Infosys. Fast-tracked with two promotions within three years and selected for an international client engagement in Belgium."
+  core_strengths:
+    - "Distributed Systems & RESTful Microservices"
+    - "CI/CD Platforms, Blue-Green & On-Demand Environments"
+    - "Cloud Migrations (AWS / GCP) & Database Modernization"
+    - "GenAI Automation, ML & Performance Engineering"
+
+experience:
+  - company: "JPMorganChase"
+    role: "Software Engineer II"
+    period: "Present"
+    location: ""
+    company_url: ""
+    summary: "Building CI/CD platforms, on-demand environments, observability, and AI-assisted automation for enterprise microservices."
+    achievements:
+      - "Built Arsenal Platform for continuous integration and delivery, enabling blue-green deployments for all services in scope."
+      - "Enabled Header Based Testing strategy to test end-to-end application flows without delays."
+      - "Enabled Splunk, Dynatrace, and Argus monitoring for services to track key reliability and performance metrics."
+      - "Leveraged the ODE database to register and resolve dependent services, avoiding hard-coding downstream services in properties files and minimizing service builds."
+      - "Worked on environment parameterization and created ODE (on-demand environments) to test applications in pre-prod and certification environments."
+      - "Utilized GitHub Copilot to automate complex repetitive tasks—analyzing downstream services and managing Kafka topics, producers, and consumer groups via the centralized Kafka console—reducing manual effort by 80%."
+    tech: ["Java", "Spring Boot", "Kafka", "CI/CD", "Splunk", "Dynatrace", "Argus", "GitHub Copilot"]
+
+  - company: "Deloitte (Offices of the US)"
+    role: "Consultant (AI & Engineering)"
+    period: "Previous"
+    location: "US Offices Engagement"
+    company_url: ""
+    summary: "Led cloud modernization, JDK/Hibernate upgrades, AI-assisted migration utilities, and database transitions."
+    achievements:
+      - "Designed and deployed applications on AWS (EC2, S3, Auto Scaling Groups) to ensure scalability, reliability, and infrastructure cost optimization."
+      - "Modernized the application stack by upgrading from JDK 8 to JDK 17, refactoring Spring and Hibernate dependencies to improve performance and mitigate security vulnerabilities."
+      - "Built custom utilities using GitHub Agent to analyze and convert HQL queries for PostgreSQL compatibility, including custom methods for primitive type casting required by Hibernate 6 migration with custom user types."
+      - "Leveraged GitHub Copilot to accelerate development, optimize code quality, and automate unit test creation during library and framework upgrades."
+      - "Enhanced front-end functionality with Angular, delivering responsive, high-performing interfaces aligned with modern UX standards."
+      - "Implemented secure authentication mechanisms including JWT-based auth, two-factor login, and fine-grained role-based access control."
+      - "Led the seamless database migration from IBM DB2 to Amazon RDS (PostgreSQL), using automation workflows to translate SQL/HQL queries and ensure data integrity."
+    tech: ["Java 17", "Spring", "Hibernate 6", "PostgreSQL", "IBM DB2", "AWS", "Angular", "GitHub Agent", "GitHub Copilot"]
+
+  - company: "Infosys Limited"
+    role: "Specialist Programmer"
+    period: "Previous"
+    location: "Incl. Belgium Client Engagement"
+    company_url: ""
+    summary: "Cloud migrations, API gateway security, full-stack modernization, and large-scale vulnerability remediation."
+    achievements:
+      - "Played a pivotal role in migrating applications from on-premises servers to AWS EC2 instances; implemented API security, request matching, load balancing, routing, and rate limiting using Kong API Gateway."
+      - "Modernized legacy applications by upgrading to the latest stable versions, improving compatibility, security, and efficiency."
+      - "Developed and enhanced full-stack applications using React JS frontend and Spring Boot backend."
+      - "Upgraded application and database servers, handling end-to-end provisioning of servers, mainframe accounts, databases, and firewall access; configured IIS settings on Windows Server for .NET deployments."
+      - "Delivered multiple client requirements within designated timelines while engaging directly with stakeholders."
+      - "Used Datadog and Swagger API for rigorous API testing and production troubleshooting."
+      - "Leveraged Checkmarx to identify and mitigate 5000+ vulnerabilities across 20+ critical applications while leading a team of 5."
+    tech: ["Java", "Spring Boot", "ReactJS", "AWS EC2", "Kong API Gateway", "Datadog", "Swagger", "Checkmarx"]
+
+  - company: "Infosys Limited"
+    role: "Digital Specialist Engineer"
+    period: "Previous"
+    location: ""
+    company_url: ""
+    summary: "Microservices development, real-time analytics R&D, and high-impact JVM performance tuning."
+    achievements:
+      - "Conducted R&D on real-time data collection and analytics for customer behavior insights using Adobe Experience Platform and Adobe Experience Manager."
+      - "Implemented REST APIs using Spring Boot and microservices architecture for dynamic customer requests, boosting system performance by 25% and reducing downtime."
+      - "Identified and fixed a critical memory leak, increasing transactions per second (TPS) by 60% and significantly reducing infrastructure cost."
+      - "Managed project dependencies with Maven and authored unit tests for REST APIs using JUnit and Mockito."
+      - "Used Dynatrace and JProfiler to analyze and resolve application performance bottlenecks."
+    tech: ["Java", "Spring Boot", "Microservices", "Maven", "JUnit", "Mockito", "Dynatrace", "JProfiler"]
+
+projects:
+  - slug: "arsenal-cicd-ode-platform"
+    title: "Arsenal CI/CD & On-Demand Environments Platform"
+    category: "Platform & Distributed Systems"
+    featured: true
+    period: "JPMorganChase"
+    tagline: "Blue-green deployment pipeline, Header Based Testing, and parameterized ODE infrastructure."
+    impact: "Zero-delay E2E testing · Minimized service builds"
+    problem: "Teams faced hard-coded downstream dependencies, delayed end-to-end testing, and slow manual release cycles across pre-prod and certification environments."
+    approach:
+      - "Built the Arsenal Platform for continuous integration and delivery, enabling blue-green deployments for all in-scope services."
+      - "Introduced Header Based Testing to validate end-to-end application flows without blocking other teams."
+      - "Leveraged the ODE database for dynamic downstream service registration, removing hard-coded URLs from properties files and reducing rebuilds."
+      - "Integrated Splunk, Dynatrace, and Argus monitoring for real-time operational visibility."
+    architecture_diagram: ""
+    tech: ["CI/CD", "Blue-Green Deployments", "ODE", "Splunk", "Dynatrace", "Argus"]
+    links:
+      github: ""
+      demo: ""
+      writeup: ""
+
+  - slug: "ai-kafka-copilot-automation"
+    title: "AI-Assisted Service & Kafka Automation"
+    category: "AI / Engineering Automation"
+    featured: true
+    period: "JPMorganChase"
+    tagline: "Automated downstream service discovery and Kafka topic/producer/consumer provisioning with GitHub Copilot."
+    impact: "80% reduction in manual effort"
+    problem: "Engineers spent substantial manual effort analyzing services for downstream dependencies and managing Kafka topics, producers, and consumer groups through the centralized console."
+    approach:
+      - "Used GitHub Copilot to automate complex repetitive service-analysis workflows and extract downstream dependency mappings."
+      - "Automated GET/POST operations against the centralized Kafka console to inspect existing resources and create new topics, producers, and consumer groups."
+    architecture_diagram: ""
+    tech: ["GitHub Copilot", "Kafka", "REST APIs", "Prompt Engineering", "Automation"]
+    links:
+      github: ""
+      demo: ""
+      writeup: ""
+
+  - slug: "db2-to-rds-hibernate6-migration"
+    title: "IBM DB2 to AWS RDS & Hibernate 6 Modernization"
+    category: "AI / Engineering Automation"
+    featured: true
+    period: "Deloitte"
+    tagline: "Automated SQL/HQL conversion utilities, JDK 8 → 17 upgrade, and zero-loss PostgreSQL migration."
+    impact: "Seamless DB migration · Modernized JDK 17 stack"
+    problem: "Legacy IBM DB2 databases, JDK 8, and older Spring/Hibernate dependencies introduced security vulnerabilities, compatibility blockers, and high maintenance cost."
+    approach:
+      - "Built custom utilities using GitHub Agent to analyze and convert HQL queries for PostgreSQL compatibility, handling primitive type casting for Hibernate 6 custom user types."
+      - "Executed automated SQL/HQL translation workflows to migrate from IBM DB2 to Amazon RDS (PostgreSQL) while preserving data integrity."
+      - "Upgraded JDK 8 to JDK 17 and refactored Spring/Hibernate dependencies with Copilot-assisted unit tests."
+      - "Implemented JWT authentication, two-factor login, and fine-grained RBAC alongside Angular UX enhancements."
+    architecture_diagram: ""
+    tech: ["Java 17", "Hibernate 6", "PostgreSQL", "IBM DB2", "AWS RDS", "Angular", "GitHub Agent"]
+    links:
+      github: ""
+      demo: ""
+      writeup: ""
+
+  - slug: "aws-kong-appsec-modernization"
+    title: "AWS Migration, Kong API Gateway & AppSec Remediation"
+    category: "Cloud & Security"
+    featured: false
+    period: "Infosys"
+    tagline: "On-prem to AWS EC2 migration with Kong traffic governance and 5000+ vulnerabilities resolved."
+    impact: "5000+ vulnerabilities mitigated across 20+ critical apps"
+    problem: "Enterprise applications running on-premises lacked centralized API governance, modern cloud scalability, and systematic vulnerability remediation."
+    approach:
+      - "Migrated workloads from on-premises servers to AWS EC2 and configured Kong API Gateway for security, request matching, load balancing, routing, and rate limiting."
+      - "Led a 5-member team using Checkmarx to identify and remediate 5000+ vulnerabilities across 20+ critical applications."
+      - "Instrumented Datadog and Swagger API for thorough testing and production troubleshooting."
+    architecture_diagram: ""
+    tech: ["AWS EC2", "Kong API Gateway", "Spring Boot", "ReactJS", "Checkmarx", "Datadog", "Swagger"]
+    links:
+      github: ""
+      demo: ""
+      writeup: ""
+
+skills:
+  - group: "Languages & Frameworks"
+    items: ["Java", "Spring", "Spring Boot", "Microservices", "Hibernate", "Angular", "ReactJS"]
+  - group: "AI & Machine Learning"
+    items: ["GenAI", "Vertex AI", "Machine Learning", "Prompt Engineering"]
+  - group: "Cloud, DevOps & Observability"
+    items: ["AWS", "GCP", "Docker", "Kubernetes", "CI/CD", "GitHub Actions", "Git", "GitHub", "Datadog", "API Gateway", "Apigee", "Jira"]
+  - group: "Databases"
+    items: ["PostgreSQL", "MySQL", "IBM DB2", "MongoDB"]
+
+open_source: []
+publications: []
+
+certifications:
+  - name: "Machine Learning & Generative AI · Practical Machine Learning with TensorFlow"
+    issuer: "NPTEL"
+    year: ""
+  - name: "GCP Professional · Apigee API Management"
+    issuer: "Google Cloud"
+    year: ""
+  - name: "Java Developer · Java Programmer · Spring Microservices Developer · Angular Associate"
+    issuer: "Professional Certifications"
+    year: ""
+
+education:
+  - degree: "B.Tech. in Computer Science & Engineering"
+    institution: "Pragati Engineering College, Kakinada, Andhra Pradesh"
+    period: "Graduated 2021"
+    details: "CGPA: 8.37 / 10"
+  - degree: "Intermediate (MPC)"
+    institution: "Aditya Junior College, Mandapeta"
+    period: "Graduated 2017"
+    details: "Percentage: 96.8%"

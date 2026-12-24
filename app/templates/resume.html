@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Resume — {{ cfg.profile.name }}{% endblock %}
+
+{% block nav %}
+<header class="print:hidden sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-[#090b10]/90 backdrop-blur-md">
+  <div class="mx-auto max-w-4xl px-5 py-3 flex items-center justify-between gap-4">
+    <a href="{{ url_for_base('/') }}" class="text-sm font-mono text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+      ← Back to portfolio
+    </a>
+    <button
+      type="button"
+      onclick="window.print()"
+      class="px-4 py-1.5 rounded-lg text-xs font-semibold text-white hover:opacity-90 transition-opacity"
+      style="background: var(--accent);"
+    >
+      Print / Save as PDF
+    </button>
+  </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-4xl px-6 sm:px-10 py-10 bg-white text-slate-900 dark:bg-white dark:text-slate-900 my-6 sm:my-10 rounded-2xl shadow-sm border border-slate-200 print:shadow-none print:border-0 print:my-0 print:rounded-none print:p-0">
+  <div class="border-b border-slate-300 pb-5">
+    <h1 class="text-3xl font-extrabold tracking-tight">{{ cfg.profile.name }}</h1>
+    <p class="mt-1 text-base font-medium text-slate-700">{{ cfg.profile.headline }}</p>
+    <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono text-slate-600">
+      <span>{{ cfg.profile.email }}</span>
+      {% if cfg.profile.location %}<span>{{ cfg.profile.location }}</span>{% endif %}
+      {% if cfg.profile.socials.github %}<a href="{{ cfg.profile.socials.github }}" class="underline">{{ cfg.profile.socials.github }}</a>{% endif %}
+      {% if cfg.profile.socials.linkedin %}<a href="{{ cfg.profile.socials.linkedin }}" class="underline">{{ cfg.profile.socials.linkedin }}</a>{% endif %}
+    </div>
+  </div>
+
+  {% if cfg.about.paragraphs %}
+  <section class="mt-6">
+    <h2 class="text-xs font-mono font-bold uppercase tracking-widest text-slate-500">Summary</h2>
+    <p class="mt-2 text-sm text-slate-800 leading-relaxed">{{ cfg.about.paragraphs[0] }}</p>
+  </section>
+  {% endif %}
+
+  <section class="mt-6">
+    <h2 class="text-xs font-mono font-bold uppercase tracking-widest text-slate-500">Experience</h2>
+    <div class="mt-3 space-y-5">
+      {% for exp in cfg.experience %}
+      <div>
+        <div class="flex items-baseline justify-between gap-2">
+          <h3 class="text-sm font-bold">{{ exp.role }} — <span class="font-semibold text-slate-700">{{ exp.company }}</span></h3>
+          <span class="text-xs font-mono text-slate-500">{{ exp.period }}</span>
+        </div>
+        {% if exp.achievements %}
+        <ul class="mt-1.5 list-disc list-inside space-y-1 text-sm text-slate-800 leading-snug">
+          {% for bullet in exp.achievements %}
+          <li>{{ bullet }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if cfg.projects %}
+  <section class="mt-6">
+    <h2 class="text-xs font-mono font-bold uppercase tracking-widest text-slate-500">Selected Projects</h2>
+    <div class="mt-3 space-y-3">
+      {% for project in cfg.projects %}
+      <div>
+        <div class="flex items-baseline justify-between gap-2">
+          <h3 class="text-sm font-bold">{{ project.title }}</h3>
+          <span class="text-xs font-mono text-slate-500">{{ project.impact or project.period }}</span>
+        </div>
+        <p class="text-sm text-slate-700">{{ project.tagline }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if cfg.skills %}
+  <section class="mt-6">
+    <h2 class="text-xs font-mono font-bold uppercase tracking-widest text-slate-500">Skills</h2>
+    <div class="mt-2 space-y-1.5 text-sm text-slate-800">
+      {% for group in cfg.skills %}
+      <p><span class="font-semibold">{{ group.group }}:</span> {{ group.items | join(", ") }}</p>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if cfg.education %}
+  <section class="mt-6">
+    <h2 class="text-xs font-mono font-bold uppercase tracking-widest text-slate-500">Education</h2>
+    <div class="mt-2 space-y-2 text-sm text-slate-800">
+      {% for edu in cfg.education %}
+      <div class="flex items-baseline justify-between gap-2">
+        <span><span class="font-semibold">{{ edu.degree }}</span>, {{ edu.institution }}</span>
+        <span class="text-xs font-mono text-slate-500">{{ edu.period }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}
